@@ -1,0 +1,71 @@
+# ═══════════════════════════════════════════════════════════════
+# SCRIPT DE INSTALAÇÃO COMPLETA - COPIE E COLE NA VPS
+# ═══════════════════════════════════════════════════════════════
+
+# 1️⃣ INSTALAR NODE.JS, PM2 E NGINX
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash - && \
+sudo apt install -y nodejs nginx git && \
+sudo npm install -g pm2 && \
+node --version && npm --version && \
+echo "✅ Node.js e PM2 instalados!"
+
+# 2️⃣ CRIAR DIRETÓRIO DO PROJETO
+sudo mkdir -p /var/www/catalogo && \
+sudo chown -R $USER:$USER /var/www/catalogo && \
+cd /var/www/catalogo && \
+echo "✅ Diretório criado!"
+
+# ═══════════════════════════════════════════════════════════════
+# AGORA NO SEU MAC, EXECUTE:
+# cd /Users/joaopedro/Desktop/sitecatalogo
+# scp -r * root@SEU_IP:/var/www/catalogo/
+# ═══════════════════════════════════════════════════════════════
+
+# 3️⃣ INSTALAR DEPENDÊNCIAS (Execute DEPOIS de enviar os arquivos)
+cd /var/www/catalogo && \
+npm install --production && \
+echo "✅ Dependências instaladas!"
+
+# 4️⃣ INICIAR COM PM2
+pm2 start server.js --name catalogo && \
+pm2 startup && \
+pm2 save && \
+pm2 status && \
+echo "✅ Servidor iniciado!"
+
+# 5️⃣ CONFIGURAR NGINX
+sudo bash -c 'cat > /etc/nginx/sites-available/catalogo <<EOF
+server {
+    listen 80;
+    server_name _;
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+    }
+}
+EOF' && \
+sudo ln -sf /etc/nginx/sites-available/catalogo /etc/nginx/sites-enabled/ && \
+sudo rm -f /etc/nginx/sites-enabled/default && \
+sudo nginx -t && \
+sudo systemctl restart nginx && \
+sudo systemctl enable nginx && \
+echo "✅ NGINX configurado!"
+
+# 6️⃣ CONFIGURAR FIREWALL
+sudo ufw allow 'Nginx Full' && \
+sudo ufw allow OpenSSH && \
+echo "y" | sudo ufw enable && \
+sudo ufw status && \
+echo "✅ Firewall configurado!"
+
+# ═══════════════════════════════════════════════════════════════
+# 🎉 PRONTO! Acesse: http://SEU_IP
+# ═══════════════════════════════════════════════════════════════
+
+# COMANDOS ÚTEIS:
+# Ver logs: pm2 logs catalogo
+# Reiniciar: pm2 restart catalogo
+# Status: pm2 status

@@ -1,0 +1,78 @@
+═══════════════════════════════════════════════════════════════
+🚀 COMANDOS PRONTOS - COPIE E COLE
+═══════════════════════════════════════════════════════════════
+
+═══════════════════════════════════════════════════════════════
+PARTE 1: NO SEU MAC
+═══════════════════════════════════════════════════════════════
+
+# 1. Preparar Git
+cd /Users/joaopedro/Desktop/sitecatalogo
+git init
+git add .
+git commit -m "Deploy inicial - Catálogo Biblioteca"
+
+# 2. Criar repo no GitHub: https://github.com/new
+#    Nome: catalogo-biblioteca
+
+# 3. Enviar para GitHub (SUBSTITUA SEU_USUARIO)
+git remote add origin https://github.com/SEU_USUARIO/catalogo-biblioteca.git
+git branch -M main
+git push -u origin main
+
+═══════════════════════════════════════════════════════════════
+PARTE 2: NO COOLIFY
+═══════════════════════════════════════════════════════════════
+
+Acesse seu Coolify e configure:
+
+1. New Resource → Application
+2. Source: GitHub → Selecione catalogo-biblioteca
+3. Configurações:
+
+   Name: biblioteca
+   Build Pack: Dockerfile
+   Port: 3000
+   Domain: biblioteca.upflower.com
+   Auto Deploy: ✅ ON
+   SSL: ✅ ON
+
+4. Environment Variables:
+   
+   PORT = 3000
+   NODE_ENV = production
+
+5. Clique em "Deploy"
+
+═══════════════════════════════════════════════════════════════
+✅ PRONTO!
+═══════════════════════════════════════════════════════════════
+
+Acesse: https://biblioteca.upflower.com
+
+═══════════════════════════════════════════════════════════════
+🔄 PARA ATUALIZAR DEPOIS
+═══════════════════════════════════════════════════════════════
+
+cd /Users/joaopedro/Desktop/sitecatalogo
+git add .
+git commit -m "atualização"
+git push
+
+# Deploy automático no Coolify! 🚀
+
+═══════════════════════════════════════════════════════════════
+📊 COMANDOS ÚTEIS
+═══════════════════════════════════════════════════════════════
+
+# Ver status do Git
+git status
+
+# Ver histórico
+git log --oneline
+
+# Desfazer última mudança
+git reset --soft HEAD~1
+
+# Forçar push (cuidado!)
+git push --force

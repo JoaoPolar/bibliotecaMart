@@ -1,0 +1,20 @@
+# Configuração do Coolify
+# Este arquivo é opcional, mas ajuda o Coolify a entender o projeto
+
+# Build settings
+build:
+  dockerfile: Dockerfile
+  
+# Runtime settings
+runtime:
+  port: 3000
+  healthcheck:
+    path: /api/media?per_page=1
+    interval: 30s
+    timeout: 10s
+    retries: 3
+
+# Environment
+environment:
+  PORT: 3000
+  NODE_ENV: production

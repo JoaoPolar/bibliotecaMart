@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Biblioteca - Grupo MOAS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-book"></i> Catálogo Biblioteca</h1>
+            <p class="subtitle">Grupo MOAS - Sistema de Busca e Navegação</p>
+        </header>
+
+        <div class="controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Buscar por nome, tipo de arquivo...">
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-list"></i> Todos
+                </button>
+                <button class="filter-btn" data-filter="image">
+                    <i class="fas fa-image"></i> Imagens
+                </button>
+                <button class="filter-btn" data-filter="video">
+                    <i class="fas fa-video"></i> Vídeos
+                </button>
+                <button class="filter-btn" data-filter="file">
+                    <i class="fas fa-file"></i> Outros
+                </button>
+            </div>
+
+            <div class="actions">
+                <button id="refreshBtn" class="action-btn">
+                    <i class="fas fa-sync"></i> Atualizar
+                </button>
+                <button id="loadAllBtn" class="action-btn primary">
+                    <i class="fas fa-download"></i> Carregar Tudo
+                </button>
+                <select id="viewMode" class="action-btn">
+                    <option value="grid">Grade</option>
+                    <option value="list">Lista</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="stats" id="stats">
+            <span><i class="fas fa-image"></i> Imagens: <strong id="imageCount">0</strong></span>
+            <span><i class="fas fa-video"></i> Vídeos: <strong id="videoCount">0</strong></span>
+            <span><i class="fas fa-file"></i> Outros: <strong id="fileCount">0</strong></span>
+            <span><i class="fas fa-database"></i> Total: <strong id="totalCount">0</strong></span>
+        </div>
+        
+        <div class="pagination" id="pagination" style="display: none;">
+            <button id="prevBtn" class="page-btn"><i class="fas fa-chevron-left"></i> Anterior</button>
+            <span id="pageInfo">Página 1 de 1</span>
+            <button id="nextBtn" class="page-btn">Próxima <i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Carregando catálogo...</p>
+        </div>
+
+        <div id="error" class="error" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="errorMessage"></p>
+        </div>
+
+        <div class="catalog" id="catalog">
+            <!-- Itens serão carregados aqui -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.DS_Store
+.env
+*.log
+.git
+terminals
+README*.md
+DEPLOY*.md
+COMOFAZER.md
+INSTALL-VPS.txt
+deploy.sh
+setup-vps.sh
